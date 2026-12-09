@@ -67,47 +67,45 @@ Every trading day before the 9:15 AM IST opening bell, an automated validation a
 
 ```mermaid
 flowchart TB
-    subgraph Automation["Automated Orchestration (GitHub Actions - 6 Daily Pipelines)"]
-        V["T+1 Self-Calibration Validator<br/>(--validator)"]
-        C["Pre-Market Core Quant Engine<br/>(--core)"]
-        P["Intraday Market Pulse & Stat-Arb<br/>(--pulse x5 sweeps)"]
-        N["Autonomous Notification Orchestrator<br/>(Holiday, Dedupe & Diversity Guard)"]
+    subgraph Ingestion["1. Market & Macro Data Ingestion"]
+        MKT["NSE Market & Volatility Feeds"]
+        NEWS["Financial News & Earnings Transcripts"]
+        MAC["Global & Domestic Macro Indicators"]
     end
 
-    subgraph Intelligence["AI & Quantitative Compute Layer (Python / FastAPI / PyTorch)"]
-        T["Vectorized Technical Engine<br/>(CPR, Camarilla, NR7, EMA, ADX, RSI, MACD)"]
-        L["LLM NLP & Sentiment Pipeline<br/>(News + Earnings Transcript Parsing)"]
-        D["Causal Macro Engine<br/>(20-Indicator DAG + K-Means Sector Clustering)"]
-        M["Deep Learning R&D<br/>(CUDA MarketTransformer on 5D State Vectors)"]
+    subgraph Engine["2. Automated Quantitative & AI Engine"]
+        VAL["T+1 Validation & Calibration Loop"]
+        QUANT["Pre-Market Technical & Factor Scoring"]
+        NLP["LLM Sentiment & Catalyst Extraction"]
+        DAG["Causal Macro Graph & Sector Clustering"]
+        PULSE["Intraday Pulse & Anomaly Detection"]
     end
 
-    subgraph Persistence["Real-Time Data & Billing Infrastructure"]
-        FB[("Firebase RTDB & Auth<br/>(Stocks, Macro, FeatureAnalytics)")]
-        FCM["Firebase Cloud Messaging<br/>(Free & Priority Premium Topics)"]
-        RC["RevenueCat + Google Play Billing<br/>(RTDN, Grace Period & Account Hold)"]
+    subgraph Cloud["3. Real-Time Delivery & Monetization Layer"]
+        DB[("Real-Time Cloud Database & Auth")]
+        NOTIF["Autonomous Notification Orchestrator"]
+        BILL["Subscription & Billing Sync"]
     end
 
-    subgraph Client["Flutter Android Client (Custom Dark HUD)"]
-        UI["5-Tab IndexedStack Shell<br/>(AI Stocks | Macro Matrix | Dynamics | Watchlist | News)"]
-        TV["Live 15s VIX/Index Streams + TradingView Charts"]
-        IAM["Play In-App Messaging Recovery Flow"]
+    subgraph Client["4. Flutter Mobile Client"]
+        HUD["Real-Time Analytics HUD & Rankings"]
+        CHART["Interactive Charts & Watchlists"]
+        ALERTS["Live Market Pulse & Alerts"]
     end
 
-    V --> C
-    C --> T & L & D
-    T & L & D --> FB
-    C --> N
-    P --> FB
-    P --> N
-    M -.-> T
-    N --> FCM
-    FB <--> UI
-    FCM --> UI
-    RC <--> IAM
-    UI --- TV
+    MKT & NEWS & MAC --> Engine
+    VAL -.-> QUANT
+    QUANT & NLP & DAG --> DB
+    PULSE --> DB
+    PULSE & QUANT --> NOTIF
+    DB <--> HUD & CHART
+    NOTIF --> ALERTS
+    BILL <--> Client
 ```
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for a detailed breakdown of the scheduling topology, data schemas, and engineering trade-offs.
+> **Note:** The architecture diagram above is a high-level conceptual representation provided for illustrative purposes only. Proprietary quantitative models, factor weighting logic, internal data pipelines, and production infrastructure details are intentionally abstracted or omitted.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for a conceptual overview of the platform's design principles.
 
 ---
 
