@@ -10,7 +10,7 @@
     <a href="https://play.google.com/store/apps/details?id=xyz.swapnilsalunke.aiquant">
       <img src="https://img.shields.io/badge/Google_Play-Live_Production-00E676?style=for-the-badge&logo=google-play&logoColor=black" alt="Google Play" />
     </a>
-    <img src="https://img.shields.io/badge/Installs-800%2B-4F98CA?style=for-the-badge" alt="800+ Installs" />
+    <img src="https://img.shields.io/badge/Installs-800%2B-4F98CA?style=for-the-badge" alt="1k+ Installs" />
     <img src="https://img.shields.io/badge/Coverage-2,000%2B_NSE_Stocks-1A2530?style=for-the-badge" alt="NSE Coverage" />
     <img src="https://img.shields.io/badge/Source-Proprietary_(Private_Repo)-FF5252?style=for-the-badge" alt="Proprietary" />
   </p>
